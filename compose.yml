@@ -1,0 +1,8 @@
+# compose file for testing during development
+services:
+  puppybot:
+    image: puppybot
+    container_name: puppybot
+    volumes:
+      - "./dockerdev/:/puppybot/"
+    env_file: .env

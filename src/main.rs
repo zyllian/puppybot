@@ -14,7 +14,9 @@ type Context<'a> = poise::Context<'a, Data, eyre::Error>;
 #[tokio::main]
 async fn main() -> eyre::Result<()> {
 	color_eyre::install()?;
-	dotenvy::dotenv()?;
+	if std::fs::exists(".env")? {
+		dotenvy::dotenv()?;
+	}
 
 	let token = std::env::var("DISCORD_TOKEN")?;
 	let intents = serenity::GatewayIntents::non_privileged();
