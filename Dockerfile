@@ -10,3 +10,5 @@ COPY --from=builder /usr/local/cargo/bin/puppybot /usr/local/bin/puppybot
 WORKDIR /puppybot
 
 CMD ["puppybot"]
+
+LABEL "org.opencontainers.image.source" "https://github.com/zyllian/puppybot"
