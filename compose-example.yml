@@ -1,0 +1,7 @@
+services:
+  puppybot:
+    image: ghcr.io/zyllian/puppybot:main
+    container_name: puppybot
+    volumes:
+      - "./puppybot/:/puppybot/"
+    env_file: .env
