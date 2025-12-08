@@ -1,12 +1,10 @@
-FROM rust:latest as builder
+FROM rust:latest AS builder
 
 WORKDIR /usr/src/puppybot
 COPY . .
 
 RUN cargo install --path .
 
-FROM debian:bullseye-slim
-COPY --from=builder /usr/local/cargo/bin/puppybot /usr/local/bin/puppybot
 WORKDIR /puppybot
 
 CMD ["puppybot"]
