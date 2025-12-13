@@ -86,6 +86,7 @@ fn color_from_str(s: &str) -> eyre::Result<serenity::Colour> {
 		"color_role",
 		"color_role_toggle",
 		"color_role_rename",
+		"color_role_mentionable",
 		"color_role_delete"
 	),
 	subcommand_required
@@ -202,6 +203,28 @@ async fn color_role_rename(
 	let role = serenity::EditRole::new().name(role_name);
 	guild_id.edit_role(ctx, role_id, role).await?;
 	ctx.say("role renamed!").await?;
+
+	Ok(())
+}
+
+#[poise::command(slash_command, ephemeral, rename = "mentionable")]
+async fn color_role_mentionable(
+	ctx: Context<'_>,
+	#[description = "makes your role mentionable or not"] mentionable: bool,
+) -> eyre::Result<()> {
+	let user = ctx.author();
+	let guild_id = ctx.guild_id().ok_or_eyre("No guild found")?;
+	let role_id = get_user_color_role_id(&mut *ctx.data().pool.acquire().await?, guild_id, user.id)
+		.await?
+		.ok_or_eyre("no color role found for this server!")?;
+	let role = serenity::EditRole::new().mentionable(mentionable);
+	guild_id.edit_role(ctx, role_id, role).await?;
+	if mentionable {
+		ctx.say("role is now mentionable!")
+	} else {
+		ctx.say("role is no longer mentionable!")
+	}
+	.await?;
 
 	Ok(())
 }
